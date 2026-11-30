@@ -1,5 +1,5 @@
-
 import { Link, useNavigate } from "react-router";
+import API_URL from "../api";
 import { useState } from "react";
 
 function Cadastro() {
@@ -37,7 +37,7 @@ function Cadastro() {
     try {
       setCarregando(true);
 
-      const resposta = await fetch("http://localhost:3000/usuarios", {
+      const resposta = await fetch(`${API_URL}/usuarios`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

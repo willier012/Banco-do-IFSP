@@ -1,6 +1,6 @@
-
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
+import API_URL from "../api";
 
 function Login() {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ function Login() {
     try {
       setCarregando(true);
 
-      const resposta = await fetch("http://localhost:3000/login", {
+      const resposta = await fetch(`${API_URL}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

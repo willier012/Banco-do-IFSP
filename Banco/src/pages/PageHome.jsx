@@ -1,6 +1,6 @@
-
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
+import API_URL from "../api";
 
 function PageHome() {
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ function PageHome() {
 
     try {
       const resposta = await fetch(
-        `http://localhost:3000/usuarios/${usuario.id}`,
+        `${API_URL}/usuarios/${usuario.id}`,
         {
           method: "PUT",
           headers: {
@@ -106,7 +106,7 @@ function PageHome() {
   async function excluirConta() {
     try {
       const resposta = await fetch(
-        `http://localhost:3000/usuarios/${usuario.id}`,
+        `${API_URL}/usuarios/${usuario.id}`,
         {
           method: "DELETE",
           headers: {
@@ -320,13 +320,11 @@ function PageHome() {
         {/* NAVEGAÇÃO */}
         <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-
           <div className="flex min-h-24 items-center justify-center rounded-2xl bg-white p-5 shadow-lg shadow-black/10 transition hover:-translate-y-1 sm:col-span-2 lg:col-start-2 lg:col-span-1">
             <Link to="/MinhasContas" className="font-semibold text-[#0B1F3A]">
               Minhas contas bancárias
             </Link>
           </div>
-
 
         </div>
 

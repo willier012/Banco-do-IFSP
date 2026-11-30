@@ -1,6 +1,6 @@
-
 import { useLocation, Link } from "react-router";
 import { useState } from "react";
+import API_URL from "../api";
 
 function Pix() {
     const location = useLocation();
@@ -41,7 +41,7 @@ function Pix() {
             setCarregando(true);
 
             const resposta = await fetch(
-                `http://localhost:3000/contas/pix/destino/${encodeURIComponent(chavePix)}`
+                `${API_URL}/contas/pix/destino/${encodeURIComponent(chavePix)}`
             );
 
             const dados = await resposta.json();
@@ -75,7 +75,7 @@ function Pix() {
                 return;
             }
 
-            const resposta = await fetch("http://localhost:3000/contas/pix", {
+            const resposta = await fetch(`${API_URL}/contas/pix`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

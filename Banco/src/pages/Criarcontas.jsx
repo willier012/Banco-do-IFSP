@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import API_URL from "../api";
 
 function Criarcontas() {
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ function Criarcontas() {
       );
 
       const resposta = await fetch(
-        "http://localhost:3000/contas",
+        `${API_URL}/contas`,
         {
           method: "POST",
           headers: {

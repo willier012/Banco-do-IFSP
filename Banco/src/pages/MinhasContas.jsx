@@ -1,6 +1,6 @@
-
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
+import API_URL from "../api";
 
 function MinhasContas() {
     const [contas, setContas] = useState([]);
@@ -13,7 +13,7 @@ function MinhasContas() {
     useEffect(() => {
         async function buscarContas() {
             try {
-                const resposta = await fetch("http://localhost:3000/contas");
+                const resposta = await fetch(`${API_URL}/contas`);
                 const dados = await resposta.json();
 
                 const minhasContas = dados.filter(
@@ -39,7 +39,7 @@ function MinhasContas() {
 
         try {
             const resposta = await fetch(
-                `http://localhost:3000/contas/${contaSelecionada.id}`,
+                `${API_URL}/contas/${contaSelecionada.id}`,
                 {
                     method: "DELETE"
                 }
