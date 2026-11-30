@@ -58,19 +58,19 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-[#0B1F3A] text-white p-10">
+    <div className="min-h-screen flex justify-center items-center bg-[#0B1F3A] text-white p-4 sm:p-8">
 
       <div className="fixed left-4 top-4">
         <Link
           to="/"
-          className="inline-block text-xl duration-300 transition-transform hover:scale-105"
+          className="inline-block rounded-lg px-3 py-2 text-base text-white/80 duration-300 transition hover:bg-white/10 hover:text-white sm:text-xl"
         >
           Voltar
         </Link>
       </div>
 
-      <div>
-        <div className="min-w-2xl h-[500px] bg-[#D4AF37] rounded-2xl">
+      <div className="w-full max-w-md">
+        <div className="w-full rounded-3xl bg-[#D4AF37] p-2 shadow-2xl shadow-black/25 sm:p-4">
 
           <h2 className="text-3xl text-center pt-4">
             Login
@@ -78,14 +78,14 @@ function Login() {
 
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 p-8 mt-20"
+            className="flex flex-col gap-4 p-5 pt-8 sm:p-8 sm:pt-10"
           >
 
             <input
               type="email"
               name="email"
               placeholder="Email"
-              className="p-3 rounded-lg text-black focus:outline-none border-2 border-[#0B1F3A]"
+              className="rounded-xl border-2 border-[#0B1F3A]/15 bg-white p-3.5 text-black outline-none transition focus:border-[#0B1F3A] focus:ring-4 focus:ring-[#0B1F3A]/10"
               required
             />
 
@@ -93,7 +93,7 @@ function Login() {
               type="password"
               name="senha"
               placeholder="Senha"
-              className="p-3 rounded-lg text-black focus:outline-none border-2 border-[#0B1F3A]"
+              className="rounded-xl border-2 border-[#0B1F3A]/15 bg-white p-3.5 text-black outline-none transition focus:border-[#0B1F3A] focus:ring-4 focus:ring-[#0B1F3A]/10"
               required
             />
 
@@ -106,7 +106,7 @@ function Login() {
             <button
               type="submit"
               disabled={carregando}
-              className="bg-[#0B1F3A] text-white p-3 rounded-lg hover:scale-105 transition-transform disabled:opacity-50"
+              className="rounded-xl bg-[#0B1F3A] p-3.5 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50"
             >
               {carregando ? "Entrando..." : "Entrar"}
             </button>
@@ -114,12 +114,12 @@ function Login() {
           </form>
         </div>
 
-        <div className="flex justify-center mt-2">
-          <p className="text-xl">Não tem uma conta?</p>
+        <div className="mt-4 flex flex-wrap justify-center gap-x-2 text-center">
+          <p className="text-base sm:text-lg">Não tem uma conta?</p>
 
           <Link
             to="/Cadastro"
-            className="inline-block duration-300 transition-transform hover:scale-105 text-[#D4AF37] ml-2 text-xl"
+            className="inline-block text-base font-semibold text-[#D4AF37] transition hover:text-white sm:text-lg"
           >
             Cadastro
           </Link>

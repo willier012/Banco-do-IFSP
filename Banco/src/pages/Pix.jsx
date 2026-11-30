@@ -117,27 +117,27 @@ function Pix() {
     }
 
     return (
-        <div className="w-full min-h-screen bg-[#0B1F3A] text-white p-6">
+        <div className="min-h-screen w-full bg-[#0B1F3A] px-4 py-6 text-white sm:px-8 sm:py-10">
 
             {/* Cabeçalho */}
-            <div className="w-full flex items-center justify-center relative mb-6">
+            <div className="mx-auto mb-6 flex w-full max-w-5xl items-center justify-between gap-3 sm:justify-center">
 
                 <Link
                     to="/Contas"
                     state={{ conta }}
-                    className="absolute left-0 bg-[#D4AF37] text-[#0B1F3A] px-6 py-3 rounded-lg font-bold hover:bg-yellow-500 transition"
+                    className="rounded-xl bg-[#D4AF37] px-4 py-2.5 font-bold text-[#0B1F3A] shadow transition hover:-translate-y-0.5 sm:absolute sm:left-0 sm:px-6 sm:py-3"
                 >
                     Sair
                 </Link>
 
-                <h2 className="text-2xl font-bold text-center">
+                <h2 className="text-xl font-bold text-center sm:text-2xl">
                     Fazer PIX
                 </h2>
 
             </div>
 
             {/* Conta de origem */}
-            <div className="w-full bg-[#D4AF37] text-[#0B1F3A] rounded-2xl p-6 mb-8">
+            <div className="mx-auto mb-6 w-full max-w-5xl rounded-3xl bg-[#D4AF37] p-5 text-[#0B1F3A] shadow-xl shadow-black/15 sm:mb-8 sm:p-8">
 
                 <h3 className="text-2xl font-bold mb-4">
                     Conta de origem
@@ -164,7 +164,7 @@ function Pix() {
             {!concluido && (
                 <form
                     onSubmit={continuar}
-                    className="w-full bg-white text-[#0B1F3A] rounded-2xl p-8"
+                    className="mx-auto w-full max-w-5xl rounded-3xl bg-white p-5 text-[#0B1F3A] shadow-xl sm:p-8"
                 >
 
                     {!destinatario ? (
@@ -235,12 +235,12 @@ function Pix() {
                                 </h2>
                             </div>
 
-                            <div className="flex gap-4">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
 
                                 <button
                                     type="button"
                                     onClick={() => setDestinatario(null)}
-                                    className="w-1/2 p-4 rounded-lg border border-gray-400 font-bold"
+                                    className="w-full rounded-xl border border-gray-300 p-4 font-bold transition hover:bg-gray-50 sm:w-1/2"
                                 >
                                     Voltar
                                 </button>
@@ -249,7 +249,7 @@ function Pix() {
                                     type="button"
                                     onClick={confirmarPix}
                                     disabled={carregando}
-                                    className="w-1/2 bg-[#D4AF37] p-4 rounded-lg font-bold hover:bg-yellow-500 transition"
+                                    className="w-full rounded-xl bg-[#D4AF37] p-4 font-bold transition hover:bg-yellow-500 sm:w-1/2"
                                 >
                                     {carregando ? "Transferindo..." : "Confirmar PIX"}
                                 </button>
@@ -268,7 +268,7 @@ function Pix() {
             )}
 
             {concluido && (
-                <div className="w-full bg-white text-[#0B1F3A] rounded-2xl p-8 text-center">
+                <div className="mx-auto w-full max-w-5xl rounded-3xl bg-white p-5 text-center text-[#0B1F3A] shadow-xl sm:p-8">
                     <h2 className="text-3xl font-bold mb-4">
                         PIX realizado!
                     </h2>

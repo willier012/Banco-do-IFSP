@@ -132,24 +132,24 @@ function PageHome() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1F3A] text-white p-10">
+    <div className="min-h-screen bg-[#0B1F3A] px-4 py-6 text-white sm:px-8 sm:py-10">
 
-      <header className="flex justify-between items-center">
+      <header className="mx-auto flex max-w-6xl items-center justify-between">
         <h1 className="text-3xl font-bold text-[#D4AF37]">
           Banco Dallier
         </h1>
 
         <button
           onClick={sair}
-          className="bg-[#D4AF37] text-[#0B1F3A] px-6 py-3 rounded-lg hover:scale-105 transition-transform"
+          className="rounded-xl bg-[#D4AF37] px-5 py-2.5 font-semibold text-[#0B1F3A] shadow transition hover:-translate-y-0.5 hover:shadow-lg sm:px-6 sm:py-3"
         >
           Sair
         </button>
       </header>
 
-      <div className="text-center">
+      <div className="mx-auto mt-12 max-w-6xl text-center sm:mt-16">
 
-        <h2 className="text-4xl font-bold">
+        <h2 className="text-3xl font-bold sm:text-4xl">
           Bem-vindo, {usuario.nome}!
         </h2>
 
@@ -158,7 +158,7 @@ function PageHome() {
         </p>
 
         {/* DADOS DO USUÁRIO */}
-        <div className="mt-8 bg-[#D4AF37] text-[#0B1F3A] rounded-2xl p-10 max-w-4xl mx-auto">
+        <div className="mx-auto mt-8 max-w-4xl rounded-3xl bg-[#D4AF37] p-5 text-[#0B1F3A] shadow-xl shadow-black/15 sm:p-10">
 
           <h3 className="text-2xl font-bold mb-6">
             Seus dados
@@ -166,21 +166,21 @@ function PageHome() {
 
           {!editando ? (
             <>
-              <div className="text-lg space-y-3">
-                <p>Nome: {usuario.nome}</p>
-                <p>E-mail: {usuario.email}</p>
-                <p>CPF: {usuario.cpf}</p>
-                <p>ID: {usuario.id}</p>
+              <div className="grid gap-3 text-left text-base sm:grid-cols-2 sm:text-lg">
+                <p className="rounded-xl bg-white/30 p-4">Nome: {usuario.nome}</p>
+                <p className="rounded-xl bg-white/30 p-4">E-mail: {usuario.email}</p>
+                <p className="rounded-xl bg-white/30 p-4">CPF: {usuario.cpf}</p>
+                <p className="rounded-xl bg-white/30 p-4">ID: {usuario.id}</p>
               </div>
 
-              <div className="flex justify-center gap-4 mt-8">
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
 
                 <button
                   onClick={() => {
                     setMensagem("");
                     setEditando(true);
                   }}
-                  className="bg-[#0B1F3A] text-white px-6 py-3 rounded-lg hover:scale-105 transition-transform"
+                  className="rounded-xl bg-[#0B1F3A] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   Editar perfil
                 </button>
@@ -190,7 +190,7 @@ function PageHome() {
                     setMensagem("");
                     setConfirmarExclusao(true);
                   }}
-                  className="bg-red-700 text-white px-6 py-3 rounded-lg hover:bg-red-800 transition"
+                  className="rounded-xl bg-red-700 px-6 py-3 font-semibold text-white transition hover:bg-red-800"
                 >
                   Excluir conta
                 </button>
@@ -199,7 +199,7 @@ function PageHome() {
             </>
           ) : (
             /* FORMULÁRIO DE EDIÇÃO */
-            <form onSubmit={atualizarPerfil} className="space-y-4">
+            <form onSubmit={atualizarPerfil} className="mx-auto max-w-2xl space-y-4">
 
               <input
                 type="text"
@@ -208,7 +208,7 @@ function PageHome() {
                 onChange={alterarCampo}
                 placeholder="Nome"
                 required
-                className="w-full p-3 rounded-lg text-black"
+                className="w-full rounded-xl border border-[#0B1F3A]/15 bg-white p-3.5 text-black outline-none focus:border-[#0B1F3A] focus:ring-4 focus:ring-[#0B1F3A]/10"
               />
 
               <input
@@ -218,7 +218,7 @@ function PageHome() {
                 onChange={alterarCampo}
                 placeholder="CPF"
                 required
-                className="w-full p-3 rounded-lg text-black"
+                className="w-full rounded-xl border border-[#0B1F3A]/15 bg-white p-3.5 text-black outline-none focus:border-[#0B1F3A] focus:ring-4 focus:ring-[#0B1F3A]/10"
               />
 
               <input
@@ -228,7 +228,7 @@ function PageHome() {
                 onChange={alterarCampo}
                 placeholder="E-mail"
                 required
-                className="w-full p-3 rounded-lg text-black"
+                className="w-full rounded-xl border border-[#0B1F3A]/15 bg-white p-3.5 text-black outline-none focus:border-[#0B1F3A] focus:ring-4 focus:ring-[#0B1F3A]/10"
               />
 
               <input
@@ -237,18 +237,18 @@ function PageHome() {
                 value={form.senha}
                 onChange={alterarCampo}
                 placeholder="Nova senha (opcional)"
-                className="w-full p-3 rounded-lg text-black"
+                className="w-full rounded-xl border border-[#0B1F3A]/15 bg-white p-3.5 text-black outline-none focus:border-[#0B1F3A] focus:ring-4 focus:ring-[#0B1F3A]/10"
               />
 
               <p className="text-sm">
                 Deixe a senha vazia caso não queira alterá-la.
               </p>
 
-              <div className="flex justify-center gap-4">
+              <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
 
                 <button
                   type="submit"
-                  className="bg-[#0B1F3A] text-white px-6 py-3 rounded-lg"
+                  className="rounded-xl bg-[#0B1F3A] px-6 py-3 font-semibold text-white"
                 >
                   Salvar alterações
                 </button>
@@ -265,7 +265,7 @@ function PageHome() {
                       senha: ""
                     });
                   }}
-                  className="bg-gray-700 text-white px-6 py-3 rounded-lg"
+                  className="rounded-xl bg-gray-700 px-6 py-3 font-semibold text-white"
                 >
                   Cancelar
                 </button>
@@ -318,11 +318,11 @@ function PageHome() {
         </div>
 
         {/* NAVEGAÇÃO */}
-        <div className="max-w-4xl grid grid-cols-3 gap-12 mx-auto mt-8">
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
 
-          <div className="bg-white col-start-2 rounded-2xl h-24 flex items-center justify-center">
-            <Link to="/MinhasContas" className="text-black">
+          <div className="flex min-h-24 items-center justify-center rounded-2xl bg-white p-5 shadow-lg shadow-black/10 transition hover:-translate-y-1 sm:col-span-2 lg:col-start-2 lg:col-span-1">
+            <Link to="/MinhasContas" className="font-semibold text-[#0B1F3A]">
               Minhas contas bancárias
             </Link>
           </div>

@@ -1,126 +1,67 @@
-
 import { BankIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
 function Home() {
   return (
     <>
-      {/* PRIMEIRA SEÇÃO */}
-      <div className="w-full bg-[#0B1F3A] flex justify-center">
-        <div className="w-full min-h-screen px-8 bg-[#0B1F3A]">
-
-          <div className="flex w-full min-h-screen items-center justify-between">
-
-            {/* TEXTO */}
-            <div className="w-1/2 ml-48">
-              <h2 className="text-white">BANCO DALLIER</h2>
-
-              <h1 className="text-3xl font-bold text-white">
-                Faça um Cartão de Crédito <br />
-                de Graça
-              </h1>
-
-              <div className="mt-4">
-                <Link
-                  to="/Login"
-                  className="bg-[#D4AF37] text-xl rounded-2xl px-4 py-1 text-[#0B1F3A] transition-transform duration-300 hover:scale-110 inline-block"
-                >
-                  Login
-                </Link>
-
-                <Link
-                  to="/Cadastro"
-                  className="bg-[#0B1F3A] text-xl rounded-2xl px-4 py-1 text-[#D4AF37] ml-4 transition-transform duration-300 hover:scale-110 inline-block"
-                >
-                  Cadastro
-                </Link>
-              </div>
+      <section className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0B1F3A] px-6 py-16 text-white sm:px-10 lg:px-16">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-10 md:flex-row md:justify-between md:gap-6">
+          <div className="relative z-10 w-full text-center md:w-1/2 md:text-left">
+            <p className="mb-4 text-sm font-semibold tracking-[0.28em] text-[#D4AF37]">BANCO DALLIER</p>
+            <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              Faça um Cartão de Crédito <span className="text-[#D4AF37]">de Graça</span>
+            </h1>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+              <Link to="/Login" className="rounded-xl bg-[#D4AF37] px-7 py-3 text-lg font-semibold text-[#0B1F3A] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl">Login</Link>
+              <Link to="/Cadastro" className="rounded-xl border border-[#D4AF37]/70 px-7 py-3 text-lg font-semibold text-[#D4AF37] transition duration-300 hover:-translate-y-1 hover:bg-[#D4AF37]/10">Cadastro</Link>
             </div>
+          </div>
 
-            {/* IMAGEM */}
-            <div className="w-1/2 flex justify-end items-center relative mr-32">
-
-              {/* CÍRCULO PONTILHADO */}
-              <div
-                className="absolute w-[600px] h-[600px] rounded-full z-0 right-4"
-                style={{
-                  backgroundImage: `
-  radial-gradient(circle, transparent 20%, transparent 100%),
-  radial-gradient(circle, rgba(255,255,255,0.9) 1.5px, transparent 2px)
-                  `,
-                  backgroundSize: "100% 100%, 10px 10px",
-                  maskImage: "radial-gradient(circle, black 0%, transparent 100%)",
-                  WebkitMaskImage: "radial-gradient(circle, black 0%, transparent 100%)"
-                }}
-              />
-
-              {/* FOTO DO CARTÃO */}
-              <img
-                src="/cartaodecredito.png"
-                className="w-[650px] max-w-full object-contain relative z-10"
-                alt="Cartão de crédito"
-              />
-
-            </div>
-
+          <div className="relative flex w-full items-center justify-center md:w-1/2 md:justify-end">
+            <div
+              className="absolute aspect-square w-[min(85vw,600px)] rounded-full opacity-60"
+              style={{
+                backgroundImage: `radial-gradient(circle, transparent 20%, transparent 100%), radial-gradient(circle, rgba(255,255,255,0.9) 1.5px, transparent 2px)`,
+                backgroundSize: "100% 100%, 10px 10px",
+                maskImage: "radial-gradient(circle, black 0%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(circle, black 0%, transparent 100%)"
+              }}
+            />
+            <img src="/cartaodecredito.png" className="relative z-10 w-full max-w-[650px] object-contain drop-shadow-2xl" alt="Cartão de crédito" />
           </div>
         </div>
-      </div>
+        <div className="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-[#163E6C]/40 blur-3xl" />
+      </section>
 
-      {/* SEGUNDA SEÇÃO */}
-      <div className="w-full flex justify-center px-4">
-        <div className="w-full max-w-7xl mt-8 rounded-2xl min-h-56 bg-[#0B1F3A] text-white mx-auto">
-
-          <div className="flex mt-4">
-            <div className="mx-4">
-              <BankIcon
-                size={54}
-                color="#d4af37"
-                weight="duotone"
-              />
-            </div>
-
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+        <div className="rounded-3xl bg-[#0B1F3A] p-6 text-white shadow-xl shadow-[#0B1F3A]/10 sm:p-9">
+          <div className="flex items-center gap-4">
+            <BankIcon size={48} color="#d4af37" weight="duotone" />
             <div>
-              <h1 className="text-2xl text-white font-bold">
-                BANCO DALIER
-              </h1>
-
-              <p className="text-[#D4AF37]">
-                SEU FUTURO, NOSSA PRIORIDADE
-              </p>
+              <h2 className="text-2xl font-bold">BANCO DALLIER</h2>
+              <p className="mt-1 text-sm font-medium tracking-widest text-[#D4AF37]">SEU FUTURO, NOSSA PRIORIDADE</p>
             </div>
           </div>
-
-          <hr className="text-[#163E6C] mx-auto max-w-[95%] mt-4" />
-
-          <div>HISTORIA DO BANCO</div>
+          <hr className="my-6 border-[#163E6C]" />
+          <h3 className="text-lg font-semibold text-[#D4AF37]">HISTORIA DO BANCO</h3>
         </div>
-      </div>
+      </section>
 
-      {/* TERCEIRA SEÇÃO */}
-      <div className="w-full flex justify-center px-4">
-        <div className="w-full max-w-7xl grid grid-cols-3 mx-auto mt-8 gap-8">
+      <section className="mx-auto  w-full max-w-7xl gap-4 pb-12  sm:px-6">
+        <p>Um banco feito para acompanhar você.
 
-          <div className="bg-white min-h-32 rounded-2xl flex items-center justify-center">
-            <h2 className="text-center text-xl">
-              NOSSAS METAS
-            </h2>
-          </div>
+Acreditamos que cuidar do próprio dinheiro deve ser algo simples, acessível e transparente. Foi com essa ideia que nasceu o Banco Digital: uma proposta de transformar a maneira como as pessoas se relacionam com suas finanças.
 
-          <div className="bg-white min-h-32 rounded-2xl flex items-center justify-center">
-            <h2 className="text-center text-xl">
-              CONTRIBUIÇÕES
-            </h2>
-          </div>
+Nossa história começou com um objetivo: desenvolver uma experiência bancária moderna, na qual cada pessoa pudesse ter mais autonomia sobre seu dinheiro, administrar suas contas e realizar transações de maneira prática, tudo em um só lugar.
 
-          <div className="bg-[#D4AF37] min-h-32 rounded-2xl flex items-center justify-center">
-            <h2 className="text-center text-xl text-[#0B1F3A]">
-              USUÁRIOS ON-LINE
-            </h2>
-          </div>
+Mais do que oferecer serviços bancários, queremos proporcionar liberdade para que cada cliente tenha controle sobre suas escolhas financeiras. Por isso, desenvolvemos uma plataforma que permite gerenciar múltiplas contas, realizar transferências e personalizar seus próprios cartões.
 
-        </div>
-      </div>
+Acreditamos que a tecnologia deve trabalhar a favor das pessoas. Cada funcionalidade do nosso sistema representa um passo em direção a uma experiência mais intuitiva, organizada e acessível.
+
+**Nosso compromisso é simples: seu dinheiro, suas escolhas, seu controle.**
+
+Banco Digital — mais liberdade para administrar o que é seu.</p>
+      </section>
     </>
   );
 }

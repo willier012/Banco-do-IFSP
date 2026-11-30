@@ -76,11 +76,11 @@ function CriarCartao() {
     }
 
     return (
-        <div className="min-h-screen w-full bg-[#0B1F3A] p-6 text-[#f5f7fa]">
+        <div className="min-h-screen w-full bg-[#0B1F3A] px-4 py-6 text-[#f5f7fa] sm:px-8 sm:py-10">
 
             <Link
                 to="/PageHome"
-                className="absolute ml-6 left-0 bg-[#D4AF37] text-[#0B1F3A] px-6 py-3 rounded-lg font-bold hover:bg-yellow-500 transition"
+                className="mb-6 inline-flex rounded-xl bg-[#D4AF37] px-5 py-3 font-bold text-[#0B1F3A] shadow transition hover:-translate-y-0.5 sm:fixed sm:left-6 sm:top-6 sm:z-10 sm:mb-0 sm:px-6"
             >
                 Sair
             </Link>
@@ -178,7 +178,7 @@ function CriarCartao() {
                                 1. Cor do cartão
                             </h2>
 
-                            <div className="grid grid-cols-5 gap-3">
+                        <div className="grid grid-cols-5 gap-2 sm:gap-3">
                                 {coresCartao.map((item) => (
                                     <button
                                         key={item.cor}
@@ -236,7 +236,7 @@ function CriarCartao() {
                                 3. Cor do símbolo
                             </h2>
 
-                            <div className="grid grid-cols-4 gap-3">
+                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                                 {coresSimbolo.map((item) => (
                                     <button
                                         key={item.cor}

@@ -18,18 +18,18 @@ function Contas() {
     }
 
     return (
-        <div className="w-full min-h-screen bg-[#0B1F3A] text-white p-6">
+            <div className="mx-auto min-h-screen w-full max-w-6xl bg-[#0B1F3A] p-4 text-white sm:p-8">
             <div className="w-full flex justify-end mb-6">
     <Link
         to="/MinhasContas"
-        className="bg-[#D4AF37] text-[#0B1F3A] px-6 py-3 rounded-lg font-bold hover:bg-yellow-500 transition"
+        className="rounded-xl bg-[#D4AF37] px-6 py-3 font-bold text-[#0B1F3A] shadow transition hover:-translate-y-0.5 hover:shadow-lg"
     >
         Sair
     </Link>
 </div>
 
             {/* Informações da conta */}
-            <div className="w-full min-h-64 bg-[#D4AF37] text-[#0B1F3A] rounded-2xl p-8 flex flex-col justify-center">
+            <div className="flex min-h-64 w-full flex-col justify-center rounded-3xl bg-[#D4AF37] p-6 text-[#0B1F3A] shadow-xl shadow-black/15 sm:p-10">
                 <h2 className="text-3xl font-bold mb-6">
                     Conta {conta.tipo}
                 </h2>
@@ -49,13 +49,13 @@ function Contas() {
 
            {/* Botões */}
 {/* Botões */}
-<div className="w-full flex mt-8 gap-4">
+<div className="mt-6 grid w-full grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2">
 
     {conta.tipo === "Corrente" && (
         <Link
             to="/CriarCartao"
             state={{ conta }}
-            className="w-1/2 min-h-48 bg-white text-[#0B1F3A] rounded-2xl text-xl font-bold hover:bg-gray-200 transition flex justify-center items-center text-center"
+            className="flex min-h-40 items-center justify-center rounded-2xl bg-white p-6 text-center text-lg font-bold text-[#0B1F3A] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-gray-100 sm:min-h-48 sm:text-xl"
         >
             Criar cartão de crédito
         </Link>
@@ -64,7 +64,7 @@ function Contas() {
     <Link
         to="/Pix"
         state={{ conta }}
-        className={`${conta.tipo === "Corrente" ? "w-1/2" : "w-full"} min-h-48 bg-[#D4AF37] text-[#0B1F3A] rounded-2xl text-xl font-bold hover:bg-yellow-500 transition flex justify-center items-center`}
+        className="flex min-h-40 items-center justify-center rounded-2xl bg-[#D4AF37] p-6 text-center text-lg font-bold text-[#0B1F3A] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-yellow-500 sm:min-h-48 sm:text-xl"
     >
         Fazer PIX
     </Link>

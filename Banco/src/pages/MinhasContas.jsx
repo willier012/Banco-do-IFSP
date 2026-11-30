@@ -77,21 +77,21 @@ function MinhasContas() {
     }
 
     return (
-        <div className="w-full min-h-screen bg-[#0B1F3A] p-6 text-white">
+        <div className="min-h-screen w-full bg-[#0B1F3A] px-4 py-6 text-white sm:px-8 sm:py-10">
 
             <Link
                 to="/PageHome"
-                className="absolute ml-6 left-0 bg-[#D4AF37] text-[#0B1F3A] px-6 py-3 rounded-lg font-bold hover:bg-yellow-500 transition"
+                className="inline-flex rounded-xl bg-[#D4AF37] px-5 py-3 font-bold text-[#0B1F3A] shadow transition hover:-translate-y-0.5 hover:shadow-lg sm:fixed sm:left-6 sm:top-6 sm:z-10"
             >
                 Sair
             </Link>
 
-            <h2 className="text-2xl font-bold text-center mt-4">
+            <h2 className="mt-6 text-center text-3xl font-bold sm:mt-4">
                 Minhas Contas
             </h2>
 
-            <div className="w-full flex justify-center mt-4">
-                <div className="flex">
+            <div className="mt-4 flex w-full justify-center text-center">
+                <div className="flex flex-wrap justify-center gap-x-1">
                     <h2 className="mr-1">Ainda não tem uma conta bancária?</h2>
                     <Link to="/Criarcontas" className="text-yellow-400">
                         Criar Conta
@@ -105,17 +105,17 @@ function MinhasContas() {
                 </p>
             )}
 
-            <div className="w-full mt-8 space-y-6">
+            <div className="mx-auto mt-8 w-full max-w-5xl space-y-5">
 
                 {contas.map((conta) => (
                     <div
                         key={conta.id}
-                        className="flex w-full min-h-48 bg-[#D4AF37] text-[#0B1F3A] rounded-2xl p-4 gap-4 hover:scale-[1.005] transition-transform"
+                        className="flex min-h-40 w-full flex-col gap-4 rounded-2xl bg-[#D4AF37] p-5 text-[#0B1F3A] shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-0.5 sm:min-h-48 sm:flex-row sm:items-center sm:p-6"
                     >
                         <Link
                             to="/Contas"
                             state={{ conta }}
-                            className="flex-1 block cursor-pointer"
+                            className="block flex-1 cursor-pointer"
                         >
                             <h3 className="text-2xl font-bold mb-4">
                                 Conta {conta.tipo}
@@ -137,7 +137,7 @@ function MinhasContas() {
                         <div className="flex items-center">
                             <button
                                 onClick={() => setContaSelecionada(conta)}
-                                className="bg-red-700 text-white px-5 py-3 rounded-lg font-bold hover:bg-red-800 transition"
+                                className="w-full rounded-xl bg-red-700 px-5 py-3 font-bold text-white transition hover:bg-red-800 sm:w-auto"
                             >
                                 Deletar
                             </button>
@@ -148,9 +148,9 @@ function MinhasContas() {
             </div>
 
             {contaSelecionada && (
-                <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
 
-                    <div className="bg-white text-[#0B1F3A] rounded-2xl p-6 max-w-md w-full shadow-xl">
+                    <div className="w-full max-w-md rounded-3xl bg-white p-5 text-[#0B1F3A] shadow-2xl sm:p-7">
 
                         <h2 className="text-2xl font-bold mb-4 text-red-700">
                             Excluir conta?

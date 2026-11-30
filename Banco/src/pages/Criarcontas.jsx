@@ -78,9 +78,9 @@ function Criarcontas() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1F3A] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#0B1F3A] flex items-center justify-center p-4 sm:p-8">
 
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-xl p-8">
+      <div className="bg-white w-full max-w-2xl rounded-3xl p-5 shadow-2xl shadow-black/20 sm:p-8">
 
         {/* CABEÇALHO */}
         <div className="text-center mb-8">
@@ -187,12 +187,12 @@ function Criarcontas() {
           )}
 
           {/* BOTÕES */}
-          <div className="flex gap-4 mt-7">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-4">
 
             <button
               type="button"
               onClick={() => navigate("/Home")}
-              className="w-1/2 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-100"
+              className="w-full rounded-xl border border-gray-300 py-3 text-gray-700 transition hover:bg-gray-100 sm:w-1/2"
             >
               Voltar
             </button>
@@ -200,7 +200,7 @@ function Criarcontas() {
             <button
               type="submit"
               disabled={!tipo || carregando}
-              className="w-1/2 bg-[#0B1F3A] text-white py-3 rounded-lg hover:bg-[#16365F] disabled:opacity-50"
+              className="w-full rounded-xl bg-[#0B1F3A] py-3 text-white transition hover:bg-[#16365F] disabled:opacity-50 sm:w-1/2"
             >
               {carregando ? "Criando..." : "Criar conta"}
             </button>
