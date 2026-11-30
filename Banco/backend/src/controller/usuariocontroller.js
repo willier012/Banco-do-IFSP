@@ -120,7 +120,8 @@ async function loginUsuario(req, res) {
             usuario: {
                 id: usuario.id,
                 nome: usuario.nome,
-                email: usuario.email
+                email: usuario.email,
+                cpf: usuario.cpf
             }
         });
 
@@ -192,14 +193,33 @@ async function buscarUsuarioPorId(req, res) {
 }
 
 // UPDATE - Atualizar usuário
+
+// UPDATE - Atualizar usuário
 async function atualizarUsuario(req, res) {
     try {
         const { id } = req.params;
         const { nome, cpf, email, senha } = req.body;
 
+        // Preparar os dados que serão atualizados
+        const dadosAtualizacao = { nome, cpf, email };
+
+        // Se uma nova senha foi enviada, gerar seu hash
+        if (senha !== undefined) {
+
+            if (senha.length < 8) {
+                return res.status(400).json({
+                    erro: "A senha deve ter pelo menos 8 caracteres."
+                });
+            }
+
+            const senhaHash = await bcrypt.hash(senha, 12);
+
+            dadosAtualizacao.senha = senhaHash;
+        }
+
         const usuario = await prisma.usuario.update({
             where: { id: Number(id) },
-            data: { nome, cpf, email, senha },
+            data: dadosAtualizacao,
             select: {
                 id: true,
                 nome: true,
@@ -218,6 +238,7 @@ async function atualizarUsuario(req, res) {
         });
     }
 }
+
 
 // DELETE - Excluir usuário
 async function apagarUsuario(req, res) {

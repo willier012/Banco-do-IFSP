@@ -6,6 +6,10 @@ import PageHome from "./pages/PageHome";
 import Cadastro from "./pages/Cadastro";
 import Login from "./pages/Login";
 import Pix from "./pages/Pix";
+import MinhasContas from "./pages/MinhasContas";
+import Criarcontas from "./pages/Criarcontas";
+import Contas from "./pages/Contas";
+import Criarcartao from "./pages/Criarcartao";
 
 function App() {
   return (
@@ -23,6 +27,14 @@ function App() {
       <Route path="/PageHome" element={<PageHome />} />
 
       <Route path="/Pix" element={<Pix />} />
+
+      <Route path="/MinhasContas" element={<MinhasContas />} />
+
+      <Route path="/Criarcontas" element={<Criarcontas />} />
+
+      <Route path="/Contas" element={<Contas />} />
+
+      <Route path="/Criarcartao" element={<Criarcartao />} />
     </Routes>
   );
 }

@@ -1,7 +1,9 @@
 const cors = require('cors');
 const express = require('express');
 const prisma = require('./prisma');
+const logger = require('./middlewares/logger');
 require('dotenv').config();
+
 
 
 if (!process.env.JWT_SECRET) {
@@ -16,6 +18,7 @@ const app = express();
 const PORTA = 3000;
 
 app.use(express.json());
+app.use(logger);
 app.use(cors());
 
 // Teste de conexão com o banco

@@ -13,7 +13,7 @@ function Home() {
 
             {/* TEXTO */}
             <div className="w-1/2 ml-48">
-              <h2 className="text-white">BANCO DALIER</h2>
+              <h2 className="text-white">BANCO DALLIER</h2>
 
               <h1 className="text-3xl font-bold text-white">
                 Faça um Cartão de Crédito <br />

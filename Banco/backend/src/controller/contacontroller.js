@@ -1,4 +1,4 @@
-
+const { Prisma } = require('@prisma/client');
 const prisma = require('../prisma');
 
 // CREATE - Criar conta
@@ -135,31 +135,206 @@ async function atualizarConta(req, res) {
     }
 }
 
+
 // DELETE - Excluir conta
 async function apagarConta(req, res) {
     try {
-        const { id } = req.params;
+        const id = Number(req.params.id);
 
-        await prisma.conta.delete({
-            where: {
-                id: Number(id)
-            }
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                erro: "ID da conta inválido."
+            });
+        }
+
+        // Verifica se a conta existe
+        const conta = await prisma.conta.findUnique({
+            where: { id }
         });
 
-        return res.status(204).send();
+        if (!conta) {
+            return res.status(404).json({
+                erro: "Conta não encontrada."
+            });
+        }
+
+        // Exclui a conta
+        await prisma.conta.delete({
+            where: { id }
+        });
+
+        return res.status(200).json({
+            mensagem: "Conta excluída com sucesso."
+        });
 
     } catch (erro) {
-        console.error(erro);
-        return res.status(404).json({
-            erro: "Conta não encontrada."
+        console.error("Erro ao excluir conta:", erro);
+
+        if (erro.code === "P2025") {
+            return res.status(404).json({
+                erro: "Conta não encontrada."
+            });
+        }
+
+        return res.status(500).json({
+            erro: "Erro interno ao excluir conta."
         });
     }
 }
+
+
+
+// PIX - Buscar conta de destino
+async function buscarDestinoPix(req, res) {
+    try {
+        const { numero } = req.params;
+
+        const conta = await prisma.conta.findUnique({
+            where: { numero },
+            select: {
+                numero: true,
+                tipo: true,
+                usuario: {
+                    select: {
+                        nome: true
+                    }
+                }
+            }
+        });
+
+        if (!conta) {
+            return res.status(404).json({
+                erro: "Conta de destino não encontrada."
+            });
+        }
+
+        return res.status(200).json({
+            numero: conta.numero,
+            tipo: conta.tipo,
+            titular: conta.usuario.nome
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        return res.status(500).json({
+            erro: "Erro ao buscar destinatário."
+        });
+    }
+}
+
+
+// PIX - Realizar transferência
+async function realizarPix(req, res) {
+    try {
+        const { contaOrigemId, numeroDestino, valor, usuarioId } = req.body;
+
+        const valorPix = Number(valor);
+
+        if (
+            !contaOrigemId ||
+            !numeroDestino ||
+            !Number.isFinite(valorPix) ||
+            valorPix <= 0 ||
+            !usuarioId
+        ) {
+            return res.status(400).json({
+                erro: "Dados da transferência inválidos."
+            });
+        }
+
+        const resultado = await prisma.$transaction(async (tx) => {
+
+            const origem = await tx.conta.findUnique({
+                where: { id: Number(contaOrigemId) }
+            });
+
+            if (!origem || origem.usuarioId !== Number(usuarioId)) {
+                return {
+                    status: 403,
+                    erro: "Conta de origem inválida."
+                };
+            }
+
+            const destino = await tx.conta.findUnique({
+                where: { numero: String(numeroDestino) }
+            });
+
+            if (!destino) {
+                return {
+                    status: 404,
+                    erro: "Conta de destino não encontrada."
+                };
+            }
+
+            if (origem.id === destino.id) {
+                return {
+                    status: 400,
+                    erro: "Não é possível transferir para a própria conta."
+                };
+            }
+
+            const valorDecimal = new Prisma.Decimal(valorPix);
+            const saldoOrigem = new Prisma.Decimal(origem.saldo);
+
+            if (saldoOrigem.lessThan(valorDecimal)) {
+                return {
+                    status: 400,
+                    erro: "Saldo insuficiente."
+                };
+            }
+
+            await tx.conta.update({
+                where: { id: origem.id },
+                data: {
+                    saldo: {
+                        decrement: valorDecimal
+                    }
+                }
+            });
+
+            await tx.conta.update({
+                where: { id: destino.id },
+                data: {
+                    saldo: {
+                        increment: valorDecimal
+                    }
+                }
+            });
+
+            return {
+                sucesso: true,
+                valor: valorDecimal.toFixed(2)
+            };
+        }, {
+            isolationLevel: Prisma.TransactionIsolationLevel.Serializable
+        });
+
+        if (!resultado.sucesso) {
+            return res.status(resultado.status).json({
+                erro: resultado.erro
+            });
+        }
+
+        return res.status(200).json({
+            mensagem: "PIX realizado com sucesso!",
+            valor: resultado.valor
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        return res.status(500).json({
+            erro: "Erro ao realizar transferência PIX."
+        });
+    }
+}
+
 
 module.exports = {
     criarConta,
     listarContas,
     buscarContaPorId,
     atualizarConta,
-    apagarConta
+    apagarConta,
+    buscarDestinoPix,
+    realizarPix
 };
