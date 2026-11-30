@@ -2,7 +2,7 @@
 const express = require('express');
 const router = express.Router();
 
-const usuarioController = require('../controller/usuarioController');
+const usuarioController = require('../controller/usuariocontroller');
 
 // Cadastrar usuário
 router.post('/usuarios', usuarioController.criarUsuario);
