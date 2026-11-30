@@ -15,7 +15,7 @@ const usuarioRoutes = require('./routes/usuarioRoutes');
 const contaRoutes = require('./routes/contaRoutes');
 
 const app = express();
-const PORTA = 3000;
+const PORTA = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(logger);
@@ -46,5 +46,5 @@ app.use(contaRoutes);
 
 // Iniciando o servidor
 app.listen(PORTA, () => {
-  console.log(`[SERVIDOR OK] Rodando em http://localhost:${PORTA}`);
+  console.log(`[SERVIDOR OK] Rodando na porta ${PORTA}`);
 });
